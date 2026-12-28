@@ -45,7 +45,7 @@ import {
  * primitives, restyled with Doodle UI blob radii and chalky borders.
  *
  * Install:
- *   npx shadcn@latest add @doodle-ui/doodle-chat-demo
+ *   npx shadcn@latest add KareemGhorab/doodle-ui/doodle-chat-demo
  *   # or: npx shadcn@latest add KareemGhorab/doodle-ui/doodle-chat-demo
  */
 export function DoodleChatDemo({ className }: { className?: string }) {

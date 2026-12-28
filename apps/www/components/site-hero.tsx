@@ -4,7 +4,7 @@ import { CopyButton } from "@/components/copy-button";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/registry/doodle/ui/button";
 
-const INSTALL = "npx shadcn@latest add @doodle-ui/button";
+const INSTALL = "npx shadcn@latest add KareemGhorab/doodle-ui/button";
 
 export function SiteHero() {
   return (

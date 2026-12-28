@@ -5,7 +5,7 @@
  * Primary transform: replace uniform Tailwind corner-radius utilities
  * (rounded, rounded-sm ... rounded-3xl, and optionally rounded-full) with the
  * matching `doodle-radius-*` utility for that component's surface type. The
- * doodle utilities are provided by @doodle-ui/theme and reference the organic,
+ * doodle utilities are provided by @kareem-hany/theme and reference the organic,
  * hand-drawn blob radii that define the theme.
  *
  * A small set of form controls also get a heavier 2px ink outline to echo the

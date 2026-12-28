@@ -5,10 +5,12 @@
  * Scans registry/doodle/{ui,hooks,lib} and produces one registry item per
  * file, inferring:
  *   - npm `dependencies` from bare import specifiers
- *   - `registryDependencies` from `@/registry/doodle/{ui,hooks,lib}` imports
+ *   - `registryDependencies` from `@/registry/doodle/{ui,hooks,lib}` imports,
+ *     written as full GitHub addresses (a bare `button` would mean shadcn's
+ *     own stock button, not ours)
  *
  * Also prepends the `doodle` style item that carries the light/dark theme and
- * depends on @doodle-ui/theme.
+ * depends on the theme package (packages/theme).
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -22,7 +24,13 @@ const hooksDir = join(registryRoot, "hooks");
 const libDir = join(registryRoot, "lib");
 const blocksDir = join(registryRoot, "blocks");
 
-const THEME_PKG = "@kareem-hany/theme";
+// Read from the package itself so the registry can't drift from its real name.
+const THEME_PKG = JSON.parse(
+  readFileSync(join(root, "packages", "theme", "package.json"), "utf8")
+).name;
+
+// owner/repo prefix the shadcn CLI uses to find sibling items.
+const GITHUB_REPO = "KareemGhorab/doodle-ui";
 
 // Bare specifiers we never want to list as installable deps.
 const IGNORE_DEPS = new Set(["react", "react-dom", "next"]);
@@ -71,7 +79,10 @@ function analyze(source) {
       if (!IGNORE_DEPS.has(pkg)) deps.add(pkg);
     }
   }
-  return { deps: [...deps].sort(), registryDeps: [...registryDeps].sort() };
+  return {
+    deps: [...deps].sort(),
+    registryDeps: [...registryDeps].sort().map((name) => `${GITHUB_REPO}/${name}`),
+  };
 }
 
 function titleFrom(name) {
@@ -137,7 +148,7 @@ items.push({
   dependencies: [THEME_PKG],
   cssVars: { light, dark },
   css: {
-    "@import": "@kareem-hany/theme/styles.css",
+    [`@import "${THEME_PKG}/styles.css"`]: {},
   },
 });
 
@@ -207,7 +218,7 @@ if (existsSync(blocksDir)) {
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "doodle-ui",
-  homepage: "https://doodle-ui.vercel.app",
+  homepage: `https://github.com/${GITHUB_REPO}`,
   items,
 };
 
