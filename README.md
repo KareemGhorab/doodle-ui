@@ -7,10 +7,10 @@ The visual DNA comes from the original [Sooshial Medea](https://github.com/Karee
 ```mermaid
 flowchart LR
   themePkg["@kareem-hany/theme (npm)"]
-  registry["@doodle-ui registry"]
+  registry["Doodle UI registry (this repo)"]
   consumer["Your Next / Vite app"]
   themePkg -->|"import CSS + tokens"| consumer
-  registry -->|"npx shadcn add @doodle-ui/button"| consumer
+  registry -->|"npx shadcn add KareemGhorab/doodle-ui/button"| consumer
 ```
 
 Doodle UI ships in two parts:
@@ -18,17 +18,25 @@ Doodle UI ships in two parts:
 | Piece | What it is |
 |-------|-----------|
 | [`@kareem-hany/theme`](./packages/theme) | An npm package with the shared design tokens: light/dark CSS variables, fonts, and the signature blob border-radius system. |
-| `@doodle-ui` registry | A [shadcn registry](https://ui.shadcn.com/docs/registry) of the full component set, restyled with the doodle look. You install components with the shadcn CLI and own the source. |
+| Doodle UI registry | A [shadcn registry](https://ui.shadcn.com/docs/registry) of the full component set, restyled with the doodle look. You install components with the shadcn CLI and own the source. |
 
 ## Quick start
 
-### 1. Install the theme
+### 1. Set up shadcn/ui
+
+Skip this if your project already has a `components.json`.
+
+```bash
+npx shadcn@latest init
+```
+
+### 2. Install the theme
 
 ```bash
 npm i @kareem-hany/theme
 ```
 
-Import it in your global stylesheet (Tailwind CSS v4):
+Add the two theme imports to your global stylesheet (Tailwind CSS v4), with the fonts first:
 
 ```css
 @import "@kareem-hany/theme/fonts.css";  /* first, so the font @import is valid */
@@ -38,38 +46,27 @@ Import it in your global stylesheet (Tailwind CSS v4):
 @custom-variant dark (&:is(.dark *));
 ```
 
-### 2. Add the registry
-
-```bash
-npx shadcn@latest registry add @doodle-ui=https://doodle-ui.vercel.app/r/{name}.json
-```
-
-Or add it manually in your `components.json`:
-
-```json
-{
-  "registries": {
-    "@doodle-ui": "https://doodle-ui.vercel.app/r/{name}.json"
-  }
-}
-```
-
 ### 3. Add components
 
+This repo is a [GitHub registry](https://ui.shadcn.com/docs/registry/github), so the shadcn CLI installs straight from it. Start with `doodle`, the base style: it replaces the default shadcn colors with the light and dark doodle tokens.
+
 ```bash
-npx shadcn@latest add @doodle-ui/doodle          # base style (light + dark tokens)
-npx shadcn@latest add @doodle-ui/button @doodle-ui/card @doodle-ui/input
-npx shadcn@latest add @doodle-ui/doodle-chat-demo  # composed chat conversation block
+npx shadcn@latest add KareemGhorab/doodle-ui/doodle
+npx shadcn@latest add KareemGhorab/doodle-ui/button KareemGhorab/doodle-ui/card KareemGhorab/doodle-ui/input
+npx shadcn@latest add KareemGhorab/doodle-ui/doodle-chat-demo  # composed chat conversation block
 ```
+
+If the CLI asks to overwrite a file such as `button.tsx`, say yes: that is the default shadcn version being replaced by the doodle one.
 
 Chat primitives (`message-scroller`, `message`, `bubble`, `attachment`, `marker`) are included in the full UI set and demoed on the docs site.
 
-### Install straight from GitHub (no registry host)
+### Optional: short `@doodle-ui/...` names
 
-This repo is also a [GitHub registry](https://ui.shadcn.com/docs/changelog/2026-06-github-registries), so you can install without any hosted URL:
+The docs site also serves the registry as JSON. Once it is [deployed](#deploy-the-registry-vercel), register its address in your app and use the short names:
 
 ```bash
-npx shadcn@latest add KareemGhorab/doodle-ui/button
+npx shadcn@latest registry add "@doodle-ui=https://<your-docs-site>/r/{name}.json"
+npx shadcn@latest add @doodle-ui/button
 ```
 
 ## Dark mode
@@ -124,13 +121,13 @@ node scripts/doodlefy.mjs         # re-apply the doodle restyle to registry comp
 
 ### Deploy the registry (Vercel)
 
-The repo includes [`vercel.json`](./vercel.json). Import the repo into Vercel with the project root at the repository root; the build runs `registry:build` then `next build`, and the JSON is served from `apps/www/public/r`. Update the registry URL in this README and in `registry.json`'s `homepage` to match your deployment.
+The repo includes [`vercel.json`](./vercel.json). Import the repo into Vercel with the project root at the repository root; the build runs `registry:build` then `next build`, and the JSON is served from `apps/www/public/r`. Check that `/r/button.json` opens in a private browser window: the CLI can only read the registry if the site is public.
 
 ### Publish the theme
 
 ```bash
 cd packages/theme
-npm publish            # requires npm auth and the @doodle-ui scope
+npm publish            # requires npm login and publish rights on the @kareem-hany scope
 ```
 
 ## License
