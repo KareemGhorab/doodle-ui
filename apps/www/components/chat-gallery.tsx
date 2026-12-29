@@ -55,7 +55,7 @@ export function ChatGallery() {
         </p>
       </div>
 
-      <div className="h-[480px] overflow-hidden border-2 border-border doodle-radius-card bg-card">
+      <div className="h-[520px] overflow-hidden border-2 border-border doodle-radius-card bg-card">
         <MessageScrollerProvider>
           <MessageScroller className="h-full">
             <MessageScrollerViewport>

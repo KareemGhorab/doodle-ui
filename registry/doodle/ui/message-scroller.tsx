@@ -74,6 +74,10 @@ function MessageScrollerItem({
       scrollAnchor={scrollAnchor}
       className={cn(
         "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [content-visibility:auto]",
+        // content-visibility clips anything outside the item, and reactions hang
+        // off the bubble's edge. Grow the item over them without moving the layout.
+        "has-[[data-slot=bubble-reactions][data-side=bottom]]:-mb-6 has-[[data-slot=bubble-reactions][data-side=bottom]]:pb-6",
+        "has-[[data-slot=bubble-reactions][data-side=top]]:-mt-6 has-[[data-slot=bubble-reactions][data-side=top]]:pt-6",
         className
       )}
       {...props}

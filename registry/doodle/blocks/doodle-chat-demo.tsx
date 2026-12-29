@@ -46,14 +46,13 @@ import {
  *
  * Install:
  *   npx shadcn@latest add KareemGhorab/doodle-ui/doodle-chat-demo
- *   # or: npx shadcn@latest add KareemGhorab/doodle-ui/doodle-chat-demo
  */
 export function DoodleChatDemo({ className }: { className?: string }) {
   return (
     <div
       className={
         className ??
-        "h-[480px] w-full overflow-hidden border-2 border-border doodle-radius-card bg-card"
+        "h-[520px] w-full overflow-hidden border-2 border-border doodle-radius-card bg-card"
       }
     >
       <MessageScrollerProvider>
