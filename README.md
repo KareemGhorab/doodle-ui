@@ -2,6 +2,8 @@
 
 A childish, hand-drawn theme for [shadcn/ui](https://ui.shadcn.com) — wobbly blob corners, the **Neucha** and **Cabin Sketch** fonts, chunky ink outlines, and full **light + dark** support. Every shadcn/ui component, restyled.
 
+**[See every component live at doodle-ui.kareemhany.com](https://doodle-ui.kareemhany.com)**
+
 The visual DNA comes from the original [Sooshial Medea](https://github.com/KareemGhorab/Sooshial-Medea) project.
 
 ```mermaid
@@ -58,14 +60,14 @@ npx shadcn@latest add KareemGhorab/doodle-ui/doodle-chat-demo  # composed chat c
 
 If the CLI asks to overwrite a file such as `button.tsx`, say yes: that is the default shadcn version being replaced by the doodle one.
 
-Chat primitives (`message-scroller`, `message`, `bubble`, `attachment`, `marker`) are included in the full UI set and demoed on the docs site.
+Chat primitives (`message-scroller`, `message`, `bubble`, `attachment`, `marker`) are included in the full UI set and demoed on the [docs site](https://doodle-ui.kareemhany.com).
 
 ### Optional: short `@doodle-ui/...` names
 
-The docs site also serves the registry as JSON. Once it is [deployed](#deploy-the-registry-vercel), register its address in your app and use the short names:
+The docs site also serves the registry as JSON. Register its address in your app once, then use the short names:
 
 ```bash
-npx shadcn@latest registry add "@doodle-ui=https://<your-docs-site>/r/{name}.json"
+npx shadcn@latest registry add "@doodle-ui=https://doodle-ui.kareemhany.com/r/{name}.json"
 npx shadcn@latest add @doodle-ui/button
 ```
 
